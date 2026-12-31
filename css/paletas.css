@@ -1,0 +1,26 @@
+/* Paletas oficiales VISC 2027. Fuente única: si cambia un color, se cambia aquí.
+   Prevención (index) usa --visc-*  ·  LiciVISC (licitaciones) usa --lici-*
+   No mezclar acentos: naranja solo en prevención, bronce solo en LiciVISC.
+   Excepción: los accesos que llevan de una página a la otra usan los colores de su destino. */
+:root{
+  --visc-tinta:#0A1628;      /* fondo principal */
+  --visc-noche:#0D1E36;      /* fondo alternado */
+  --visc-azul:#1B3A6B;       /* títulos sobre claro, bloques */
+  --visc-azul-medio:#2A5298; /* apoyo, gráficos */
+  --visc-naranja:#E87722;    /* acento: botones y palabra destacada */
+  --visc-naranja-claro:#F59640; /* botón al pasar el mouse */
+  --visc-naranja-texto:#B45F06; /* naranja para letra sobre blanco */
+  --visc-niebla:#F1F5FA;     /* fondo claro de documentos */
+  --visc-turquesa:#2CC9B8;   /* solo formatos 2027 */
+
+  --lici-petroleo:#0E2A30;   /* fondo principal */
+  --lici-petroleo-medio:#183B41; /* tarjetas sobre petróleo */
+  --lici-verde:#29545B;      /* títulos de tarjeta, gráficos */
+  --lici-bronce:#C29A66;     /* acento: botones y dato destacado */
+  --lici-bronce-texto:#7D5A2C; /* bronce para letra sobre beige */
+  --lici-beige:#F8F4EC;      /* fondo claro */
+  --lici-arena:#ECE5D9;      /* tarjetas sobre beige */
+  --lici-texto:#1F2D30;      /* texto corrido */
+
+  --fuente:'Manrope',Arial,sans-serif;
+}

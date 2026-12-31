@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LiciVISC — Licitaciones en Mercado Público y Compra Ágil</title>
+<meta name="description" content="LiciVISC, el área de licitaciones de Consultora VISC: encontramos, analizamos y preparamos tus licitaciones."/>
+<link rel="icon" href="assets/logos/licivisc-oscuro.svg"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>@view-transition{navigation:auto}</style>
+<link rel="stylesheet" href="css/paletas.css"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--petroleo:var(--lici-petroleo);--petroleo2:var(--lici-petroleo-medio);--verde:var(--lici-verde);--beige:var(--lici-beige);--beige2:var(--lici-arena);--bronce:var(--lici-bronce);--texto:var(--lici-texto)}
+html{scroll-behavior:smooth}
+body{font-family:var(--fuente);background:var(--beige);color:var(--texto);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+body{padding-top:var(--barra)}
+header{position:sticky;top:var(--barra);z-index:999;background:var(--petroleo);color:var(--beige);border-bottom:1px solid rgba(248,244,236,.1)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:70px;gap:14px}
+.brand{display:flex;align-items:center;gap:11px}
+.brand img{width:36px}
+.brand b{display:block;font-size:1.15rem;font-weight:800;line-height:1.1}
+.brand b em,h1 em{font-style:normal;color:var(--bronce)}
+.brand small{display:block;font-size:.72rem;opacity:.75}
+nav{display:flex;gap:24px;font-size:.83rem;font-weight:600}
+nav a{opacity:.75}nav a:hover{opacity:1}
+.btn{display:inline-block;padding:12px 24px;border-radius:7px;font:700 .86rem var(--fuente);background:var(--bronce);color:var(--petroleo);border:1.5px solid var(--bronce);cursor:pointer;text-align:center}
+.btn:hover{filter:brightness(1.08)}
+.btn-ghost{background:transparent;color:var(--beige);border-color:rgba(248,244,236,.35)}
+.btn-line{background:transparent;color:var(--petroleo);border-color:var(--petroleo)}
+section{padding:78px 0;scroll-margin-top:108px}
+.dark{background:var(--petroleo);color:var(--beige)}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:800;line-height:1.2;margin-bottom:12px}
+.lead{max-width:720px;opacity:.85;margin-bottom:34px}
+h2+.grid,h2+.tw{margin-top:30px}
+.hero{padding:84px 0 92px}
+.hero .wrap{display:grid;grid-template-columns:1.6fr 1fr;gap:50px;align-items:center}
+.eyebrow{color:var(--bronce);font-weight:700;font-size:.86rem;margin-bottom:18px}
+h1{font-size:clamp(2.1rem,5vw,3.7rem);font-weight:800;line-height:1.1;margin-bottom:20px}
+.hero p.lead{font-size:1.05rem}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.hero-logo{text-align:center}
+.hero-logo img{width:min(290px,100%)}
+.hero-logo div{font-size:2.7rem;font-weight:800;margin-top:6px}
+.hero-logo em{font-style:normal;color:var(--bronce)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--beige2);border-radius:12px;padding:26px;color:var(--texto)}
+.card h3{font-size:1.08rem;font-weight:800;color:var(--verde);margin-bottom:8px}
+.card p{font-size:.93rem}
+.dark .card{background:var(--petroleo2);color:var(--beige)}
+.dark .card h3{color:var(--beige)}
+.donas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px;background:var(--petroleo);color:var(--beige);border-radius:14px;padding:44px 32px 36px}
+.dona{text-align:center}
+.dona .aro{position:relative;width:min(172px,100%);aspect-ratio:1;margin:0 auto 18px;border-radius:50%;
+  background:conic-gradient(var(--bronce) calc(var(--p)*1%),#3B6A72 0)}
+.dona .aro::after{content:'';position:absolute;inset:17%;border-radius:50%;background:var(--petroleo)}
+.dona .aro b{position:absolute;inset:0;z-index:1;display:grid;place-items:center;font-size:2.35rem;font-weight:800}
+.dona h3{font-size:1.08rem;font-weight:800;line-height:1.3}
+.dona p{font-size:.88rem;opacity:.9;line-height:1.5}
+.dona .mas{color:var(--bronce);opacity:1;font-weight:700;margin-top:10px}
+.leyenda{display:flex;gap:26px;flex-wrap:wrap;font-size:.88rem;font-weight:700;margin-bottom:18px}
+.leyenda span::before{content:'';display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--c);margin-right:8px;vertical-align:-2px}
+.rinde{display:grid;grid-template-columns:1fr 1.5fr;gap:20px 50px;align-items:center;margin-top:46px}
+.rinde h3{font-size:1.45rem;font-weight:800;line-height:1.25}
+.rinde dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.rinde dt{font-size:2.5rem;font-weight:800;line-height:1.1;color:var(--verde)}
+.rinde dd{font-size:.86rem;line-height:1.4}
+.comision{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:22px}
+.comision div{background:var(--beige2);border-radius:12px;padding:22px 26px}
+.comision strong{display:block;font-size:2.1rem;font-weight:800;line-height:1.2;color:#56666A}
+.comision div:first-child{background:var(--verde);color:var(--beige)}.comision div:first-child strong{color:inherit}
+.comision span{font-size:.92rem}
+.cmp th:nth-child(2){background:var(--bronce);color:var(--petroleo);font-weight:800}
+.cmp td:nth-child(2){background:#EFE1CB;font-weight:800}
+.cmp th:not(:first-child),.cmp td:not(:first-child){text-align:center}
+.note{font-size:.82rem;opacity:.85;margin-top:22px}
+.chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:26px}
+.chips div{background:var(--verde);color:var(--beige);border-radius:10px;padding:24px;font-weight:700}
+.plan{display:flex;flex-direction:column}
+.plan .para{font-size:1.2rem;font-weight:800;line-height:1.3;margin-bottom:16px}
+.post{background:var(--petroleo);color:var(--beige);border-radius:8px;padding:12px 14px;font-weight:700;font-size:.92rem;margin-bottom:16px}
+.plan ul{padding-left:18px;font-size:.9rem;margin-bottom:22px;flex:1}
+.tw{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem;background:var(--beige);color:var(--texto)}
+th{background:var(--petroleo);color:var(--beige);text-align:left;padding:14px 16px}
+td{padding:13px 16px;border-bottom:1px solid #D8CFBE}
+td:first-child{font-weight:700;color:var(--verde);white-space:nowrap}
+h3.sub{font-size:1.25rem;font-weight:800;margin:52px 0 16px}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+form{display:grid;gap:12px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:7px;border:1px solid rgba(248,244,236,.2);background:var(--petroleo2);color:var(--beige);font:500 .9rem var(--fuente)}
+textarea{min-height:96px;resize:vertical}
+label{font-size:.76rem;font-weight:700;display:block;margin-bottom:4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#status{font-size:.85rem;min-height:1.2em}
+footer{background:#0A2126;color:rgba(248,244,236,.55);font-size:.76rem;padding:28px 0 76px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){nav{display:none}.hero .wrap,.contact,.rinde{grid-template-columns:1fr}.donas{grid-template-columns:1fr 1fr}.grid,.chips{grid-template-columns:1fr 1fr}.hero-logo{order:-1}.hero-logo img{width:150px}.hero-logo div{font-size:1.8rem}}
+@media(max-width:600px){.wrap{padding:0 18px}.grid,.chips,.two{grid-template-columns:1fr}section{padding:56px 0}.donas{padding:30px 14px;gap:30px 12px}.rinde dl{grid-template-columns:1fr 1fr}.comision{grid-template-columns:1fr}.dona .aro b{font-size:1.8rem}.bar .btn{padding:9px 12px;font-size:.74rem}.brand small{display:none}}
+</style>
+<link rel="stylesheet" href="css/lineas.css"/>
+</head>
+<body>
+<div class="areas" role="navigation" aria-label="Áreas de Consultora VISC">
+  <a class="a-visc" href="index.html"><img src="assets/logos/visc-simbolo.svg" alt=""/>Prevención de riesgos</a>
+  <a class="a-lici" href="licivisc.html" aria-current="page"><img src="assets/logos/licivisc-claro.svg" alt=""/>LiciVISC, licitaciones</a>
+</div>
+<header><div class="wrap bar">
+  <a class="brand" href="#inicio"><img src="assets/logos/licivisc-claro.svg" alt=""/><span><b><em>Lici</em>VISC</b><small>El área de licitaciones de Consultora VISC</small></span></a>
+  <nav><a href="#comparacion">Comparación</a><a href="#servicio">Qué hacemos</a><a href="#planes">Planes</a><a href="#prevencion">Prevención</a><a href="#reglas">Cómo trabajamos</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn" href="#contacto">Conversemos</a>
+</div></header>
+
+<a class="linea-tab linea-tab--visc" href="index.html"><img src="assets/logos/visc-simbolo.svg" alt=""/><strong>Consultora VISC</strong><span>Volver a prevención</span></a>
+
+<main id="inicio">
+<section class="dark hero"><div class="wrap">
+  <div>
+    <p class="eyebrow">Consultora VISC presenta</p>
+    <h1>Encontramos, analizamos y preparamos tus <em>licitaciones</em></h1>
+    <p class="lead">Acompañamos a tu empresa a venderle al Estado, desde la búsqueda en Mercado Público y Compra Ágil hasta el resultado.</p>
+    <div class="ctas"><a class="btn" href="#planes">Ver planes</a><a class="btn btn-ghost" href="#contacto">Cotizar</a></div>
+  </div>
+  <div class="hero-logo"><img src="assets/logos/licivisc-claro.svg" alt="Logo LiciVISC"/><div><em>Lici</em>VISC</div></div>
+</div></section>
+
+<section id="comparacion"><div class="wrap">
+  <h2>De cada $100 que cobra otra empresa, esto pagas en LiciVISC</h2>
+  <p class="lead">Comparamos nuestros planes con precios que otras consultoras de licitaciones publican en sus sitios web.</p>
+  <div class="leyenda"><span style="--c:var(--bronce)">Lo que pagas en LiciVISC</span><span style="--c:#3B6A72">Lo que te ahorras</span></div>
+  <div class="donas"><div class="dona"><div class="aro" style="--p:11"><b>$11</b></div><h3>Empresa X</h3><p>Plan técnico mensual</p><p class="mas">Con un mes de allá pagas más de 8 meses con nosotros</p></div><div class="dona"><div class="aro" style="--p:14"><b>$14</b></div><h3>Empresa Y</h3><p>Plan mensual mayor</p><p class="mas">Con un mes de allá pagas más de 7 meses con nosotros</p></div><div class="dona"><div class="aro" style="--p:16"><b>$16</b></div><h3>Empresa X</h3><p>Estudio de una licitación</p><p class="mas">Con un estudio de allá pagas más de 6 meses con nosotros</p></div><div class="dona"><div class="aro" style="--p:20"><b>$20</b></div><h3>Empresa Y</h3><p>Plan mensual intermedio</p><p class="mas">Con un mes de allá pagas 5 meses con nosotros</p></div></div>
+  <div class="rinde"><h3>Con lo que Empresa X cobra por un mes, en LiciVISC tienes:</h3>
+    <dl><div><dt>8</dt><dd>meses de Plan Gestión</dd></div><div><dt>24</dt><dd>postulaciones preparadas, como máximo</dd></div><div><dt>8</dt><dd>estudios de competencia</dd></div><div><dt>8</dt><dd>reuniones contigo</dd></div></dl></div>
+  <h3 class="sub">Qué incluye cada servicio</h3>
+  <div class="tw"><table class="cmp"><thead><tr><th>Servicio</th><th>LiciVISC</th><th>Empresa X</th><th>Empresa Y</th><th>Empresa Z</th></tr></thead><tbody><tr><td>Búsqueda y avisos</td><td>✓</td><td>–</td><td>–</td><td>✓</td></tr><tr><td>Una persona lee las bases</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Preparación de la oferta</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Estudio de la competencia</td><td>✓</td><td>–</td><td>✓</td><td>–</td></tr><tr><td>Apoyo en prevención de riesgos</td><td>✓</td><td>–</td><td>–</td><td>–</td></tr><tr><td>Comisión si ganas</td><td>0 %</td><td>–</td><td>2 % en un plan</td><td>3 % a 6 %</td></tr></tbody></table></div>
+  <div class="comision"><div><strong>$0</strong><span>de comisión en LiciVISC si ganas un contrato de $100 millones</span></div><div><strong>$2 a $6 millones</strong><span>de comisión en empresas que cobran entre 2 % y 6 % de lo adjudicado</span></div></div>
+  <p class="note">Precios sin IVA publicados por cada empresa, consultados el 28-12-2026. El alcance de cada servicio es distinto. El estudio de una licitación se compara con el Plan Postula y los planes mensuales, con el Plan Gestión. El signo – indica que la empresa no lo menciona en su sitio. En LiciVISC, la oferta se incluye desde Postula, y la competencia, en Gestión.</p>
+</div></section>
+
+<section class="dark"><div class="wrap">
+  <h2>Dónde se pierden las licitaciones</h2>
+  <p class="lead">En los procesos que hemos revisado, el problema suele aparecer antes de que alguien compare los precios.</p>
+  <div class="grid"><article class="card"><h3>Se enteran tarde</h3><p>Ven la licitación cuando ya pasó la visita a terreno o se cerraron las preguntas. Si la visita era obligatoria, quedan fuera.</p></article><article class="card"><h3>Postulan a la que no calza</h3><p>Trabajan días en una oferta que no llega al puntaje mínimo, porque pide facturas, certificaciones o garantías que la empresa no tiene.</p></article><article class="card"><h3>Fallan en un documento</h3><p>Falta un anexo, un certificado venció o el Registro de Proveedores no está vigente el día del cierre.</p></article></div>
+  <p class="note">Experiencia propia de Consultora VISC en procesos de Mercado Público, 2026.</p>
+</div></section>
+
+<section id="servicio"><div class="wrap">
+  <h2>Qué hacemos por tu empresa, de la búsqueda al resultado</h2>
+  <div class="grid"><article class="card"><h3>1. Buscar</h3><p>Revisamos Mercado Público y Compra Ágil dos veces por semana, con los rubros y comunas que te sirven.</p></article><article class="card"><h3>2. Avisar</h3><p>Te llega la oportunidad con monto, fechas y nuestra opinión: postular, evaluar o descartar.</p></article><article class="card"><h3>3. Analizar</h3><p>Leemos las bases completas: requisitos, puntajes, garantías, multas y experiencia exigida.</p></article><article class="card"><h3>4. Calcular</h3><p>Revisamos contigo costos, margen, flujo de caja y a qué precio se ha adjudicado antes.</p></article><article class="card"><h3>5. Preparar</h3><p>Armamos la oferta técnica, los anexos y las preguntas del foro. Tú revisas, firmas y envías.</p></article><article class="card"><h3>6. Seguir</h3><p>Vemos la apertura y la adjudicación, y te contamos por qué se ganó o se perdió.</p></article></div>
+  <h3 class="sub">Buscamos en los rubros que tu empresa necesita</h3>
+  <div class="chips"><div>Telecomunicaciones y redes</div><div>Construcción y obras</div><div>Seguridad y cámaras</div><div>Mantención de edificios</div><div>Electricidad e iluminación</div><div>Insumos y equipamiento</div></div>
+  <p><b>Y filtramos por lo que te sirve:</b> comuna, monto, plazo, anticipo y experiencia exigida. Los rubros son de ejemplo: los elegimos contigo y los ajustamos cuando quieras.</p>
+</div></section>
+
+<section id="planes" style="padding-top:20px"><div class="wrap">
+  <h2>Cuántas veces postulamos por ti en cada plan</h2>
+  <div class="grid"><article class="card plan"><h3>Radar</h3><div class="para">Para enterarte a tiempo</div><div class="post">No incluye postulaciones</div><ul><li>Avisos dos veces por semana</li><li>Evaluación breve de cada una</li><li>Hasta 8 avisos al mes</li><li>Tu equipo prepara y postula</li></ul><a class="btn btn-line" href="#contacto" data-plan="Radar">Cotizar Radar</a></article><article class="card plan"><h3>Postula</h3><div class="para">Para postular una vez al mes</div><div class="post">1 postulación al mes</div><ul><li>Todo lo de Radar</li><li>Bases completas y oferta lista</li><li>1 lectura de bases adicional</li><li>Cálculo de precio y margen</li></ul><a class="btn btn-line" href="#contacto" data-plan="Postula">Cotizar Postula</a></article><article class="card plan"><h3>Gestión</h3><div class="para">Para postular seguido</div><div class="post">Hasta 3 postulaciones al mes</div><ul><li>Todo lo de Radar</li><li>Bases completas y ofertas listas</li><li>1 lectura de bases adicional</li><li>Cálculo de precio y margen</li><li>Competencia y reunión mensual</li></ul><a class="btn btn-line" href="#contacto" data-plan="Gestión">Cotizar Gestión</a></article></div>
+  <p class="note">Cada plan tiene un precio fijo mensual, sin comisión si ganas. Cada postulación es para licitaciones de hasta 1.000 UTM. Montos mayores o postulaciones extra, a convenir.</p>
+  <h3 class="sub">Qué hacemos cada semana, según el plan</h3>
+  <div class="tw"><table><thead><tr><th>Día</th><th>Qué hacemos</th><th>Radar</th><th>Postula</th><th>Gestión</th></tr></thead><tbody><tr><td>Lunes</td><td>Búsqueda, avisos y evaluación breve</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Martes</td><td>Lectura de bases completas</td><td>–</td><td>2 al mes</td><td>Hasta 4 al mes</td></tr><tr><td>Miércoles</td><td>Preparación de la oferta</td><td>–</td><td>1 al mes</td><td>Hasta 3 al mes</td></tr><tr><td>Jueves</td><td>Búsqueda, avisos y evaluación breve</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Viernes</td><td>Resumen semanal por correo</td><td>✓</td><td>✓</td><td>✓</td></tr><tr><td>Cada mes</td><td>Estudio de competencia y reunión</td><td>–</td><td>–</td><td>✓</td></tr></tbody></table></div>
+  <p class="note">Las búsquedas y los avisos son iguales en los tres planes. Cambia cuánto preparamos nosotros. Los días se pueden ajustar.</p>
+  <h3 class="sub">Lo que recibes en un año</h3>
+  <div class="tw"><table><thead><tr><th>Plan</th><th>Búsquedas</th><th>Avisos evaluados</th><th>Bases leídas</th><th>Postulaciones</th><th>Reuniones</th></tr></thead><tbody><tr><td>Radar</td><td>104</td><td>96</td><td>–</td><td>–</td><td>–</td></tr><tr><td>Postula</td><td>104</td><td>96</td><td>24</td><td>12</td><td>–</td></tr><tr><td>Gestión</td><td>104</td><td>96</td><td>48</td><td>36</td><td>12</td></tr></tbody></table></div>
+  <p class="note">Cantidades máximas en 12 meses. Los avisos dependen de lo que se publique en tus rubros.</p>
+</div></section>
+
+<section class="dark" id="prevencion"><div class="wrap">
+  <h2>Además, somos expertos en prevención de riesgos</h2>
+  <p class="lead">Muchas bases piden documentos de seguridad para ofertar, firmar o entrar a la obra. Eso ya lo hacemos.</p>
+  <div class="grid"><article class="card"><h3>Para ofertar</h3><p>Programa de integridad difundido al personal, equipo de prevención y plan de seguridad de la propuesta técnica.</p></article><article class="card"><h3>Para firmar</h3><p>Certificados de la mutualidad, F30 y F30-1, reglamento interno y la documentación que pide el mandante.</p></article><article class="card"><h3>Para ejecutar</h3><p>Carpeta de arranque, matriz de riesgos, procedimientos, capacitaciones y visitas a terreno.</p></article></div>
+  <p class="note">Los documentos de prevención se incluyen si la empresa ya tiene un plan de prevención con VISC. Si no, se cotizan aparte. <a href="index.html" style="text-decoration:underline">Conoce la consultora</a>.</p>
+</div></section>
+
+<section id="reglas"><div class="wrap">
+  <h2>Reglas claras desde el primer día</h2>
+  <div class="tw"><table><thead><tr><th>Tema</th><th>Cómo trabajamos</th></tr></thead><tbody><tr><td>Resultado</td><td>Nadie puede asegurar una adjudicación. Nos comprometemos con los plazos, el análisis y la calidad de la oferta.</td></tr><tr><td>Decisión y firma</td><td>La empresa decide si postula, fija el precio final y envía la oferta con su propia clave.</td></tr><tr><td>Un cliente por licitación</td><td>No preparamos ofertas de dos empresas para el mismo proceso, ni competimos con nuestros clientes.</td></tr><tr><td>Quién hace qué</td><td>La empresa entrega sus costos y antecedentes. VISC hace el resto de la postulación.</td></tr><tr><td>Confidencialidad</td><td>Costos, precios y estrategia de cada empresa no se comparten con nadie.</td></tr><tr><td>Lo que necesitamos</td><td>Una persona de contacto que responda dentro de un día hábil y los documentos legales al día.</td></tr></tbody></table></div>
+  <h3 class="sub">Cómo partimos</h3>
+  <div class="grid"><article class="card"><h3>Semana 1</h3><p>Reunión inicial: rubros, comunas, montos, experiencia y documentos. Revisamos tu Registro de Proveedores.</p></article><article class="card"><h3>Semana 2</h3><p>Primera búsqueda y primeras fichas con nuestra recomendación. Ajustamos los filtros contigo.</p></article><article class="card"><h3>Desde la semana 3</h3><p>Búsqueda dos veces por semana, resumen semanal y postulaciones según el plan.</p></article></div>
+</div></section>
+
+<section class="dark" id="contacto"><div class="wrap contact">
+  <div>
+    <h2>Conversemos sobre tus licitaciones</h2>
+    <p class="lead">Cuéntanos tu rubro y en qué comunas quieres vender.</p>
+    <p><b>LiciVISC · Enrique Díaz Venegas</b><br/><a href="tel:+56930706015">+56 9 3070 6015</a><br/><a href="mailto:consultoravisc@gmail.com">consultoravisc@gmail.com</a></p>
+  </div>
+  <form id="f">
+    <div class="two"><div><label for="nombre">Nombre</label><input id="nombre" name="nombre" required/></div><div><label for="empresa">Empresa</label><input id="empresa" name="empresa" required/></div></div>
+    <div class="two"><div><label for="correo">Correo</label><input id="correo" name="correo" type="email" required/></div><div><label for="telefono">Teléfono</label><input id="telefono" name="telefono" type="tel"/></div></div>
+    <div><label for="plan">Plan de interés</label><select id="plan" name="plan"><option value="">No sé, necesito orientación</option><option>Radar</option><option>Postula</option><option>Gestión</option></select></div>
+    <div><label for="mensaje">Mensaje (opcional)</label><textarea id="mensaje" name="mensaje" placeholder="Rubro, comunas, experiencia…"></textarea></div>
+    <button class="btn" type="submit">Enviar solicitud</button>
+    <p id="status" role="status"></p>
+  </form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="anio">2026</span> Consultora VISC SpA. LiciVISC, área de licitaciones</span><a href="index.html">Ir a Consultora VISC (prevención de riesgos)</a></div></footer>
+
+<script src="js/api.js"></script>
+<script>
+document.getElementById('anio').textContent = new Date().getFullYear();
+const f = document.getElementById('f');
+addEventListener('scroll', () => document.querySelector('.linea-tab').classList.toggle('ver', scrollY > innerHeight * .8), {passive:true});
+document.querySelectorAll('[data-plan]').forEach(a => a.addEventListener('click', () => f.plan.value = a.dataset.plan));
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  const btn = f.querySelector('button'), st = document.getElementById('status');
+  const datos = {
+    nombre: f.nombre.value.trim(), empresa: f.empresa.value.trim(), correo: f.correo.value.trim(),
+    telefono: f.telefono.value.trim(),
+    trabajadores: 'LiciVISC · ' + (f.plan.value || 'Necesita orientación'),
+    mensaje: '[LiciVISC] ' + f.mensaje.value.trim()
+  };
+  btn.disabled = true; st.textContent = 'Enviando…';
+  try {
+    const res = await callAPI('enviarSolicitudContacto', { datos });
+    if (!res || !res.success) throw new Error((res && res.message) || 'No se pudo enviar.');
+    st.textContent = 'Solicitud enviada. Te contactaremos pronto.';
+    f.reset();
+  } catch (err) {
+    st.textContent = err.message || 'No se pudo enviar. Intenta nuevamente.';
+  }
+  btn.disabled = false;
+});
+</script>
+</body>
+</html>
